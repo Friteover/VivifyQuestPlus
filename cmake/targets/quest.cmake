@@ -1,0 +1,21 @@
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../qpm_defines.cmake")
+    include("${CMAKE_CURRENT_SOURCE_DIR}/../qpm_defines.cmake")
+endif()
+
+if(NOT DEFINED CMAKE_ANDROID_NDK)
+    if(DEFINED ENV{ANDROID_NDK_HOME})
+        set(CMAKE_ANDROID_NDK $ENV{ANDROID_NDK_HOME})
+    endif()
+endif()
+
+if(NOT DEFINED CMAKE_ANDROID_NDK)
+    message(FATAL_ERROR "ANDROID_NDK_HOME or CMAKE_ANDROID_NDK must be set to build for Quest.")
+endif()
+
+set(CMAKE_SYSTEM_NAME Android CACHE STRING "Build for Android")
+set(CMAKE_ANDROID_ARCH_ABI arm64-v8a CACHE STRING "Android ABI")
+set(CMAKE_ANDROID_STL_TYPE c++_static CACHE STRING "Android STL")
+set(ANDROID_PLATFORM 24 CACHE STRING "Android API level")
+set(ANDROID_USE_LEGACY_TOOLCHAIN_FILE OFF CACHE BOOL "Use legacy Android toolchain file")
+set(CMAKE_TOOLCHAIN_FILE "${CMAKE_ANDROID_NDK}/build/cmake/android.toolchain.cmake" CACHE FILEPATH "Android toolchain file")
+set(CMAKE_ANDROID_NDK_TOOLCHAIN_VERSION clang CACHE STRING "Android NDK toolchain version")
